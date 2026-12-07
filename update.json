@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "package": "releases/ymlk-favorites-1.0.0.zip",
+  "requires": "6.0",
+  "tested": "7.1",
+  "requires_php": "7.4",
+  "released": "2026-12-06",
+  "description": "Lets shoppers save products to a favourites list. Guests are saved in the browser; logged-in customers are saved to their account and merged on login.",
+  "changelog": "<h4>1.0.0</h4><ul><li>First release: heart on product cards and product pages, header heart (counter optional, off by default), Favourites page with add to cart, guest-to-account merge, settings page.</li></ul>"
+}

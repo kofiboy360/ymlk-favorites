@@ -1,0 +1,59 @@
+/* YMLK Favorites — developed by YMLK Technologies */
+:root{--yfav-accent:#6413AE}
+.yfav-host{position:relative}
+.yfav-heart{position:absolute;top:12px;right:12px;z-index:6;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease}
+.yfav-heart:hover,.yfav-heart:focus-visible{transform:scale(1.08);background:#fff}
+.yfav-heart svg,.yfav-single svg,.yfav-header svg,.yfav-empty>svg{width:20px;height:20px;fill:none;stroke:var(--yfav-accent);stroke-width:2;stroke-linejoin:round}
+.yfav-heart.is-on svg,.yfav-single.is-on svg{fill:var(--yfav-accent)}
+.yfav-heart.pop{animation:yfav-pop .35s ease}
+@keyframes yfav-pop{40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.yfav-single{display:inline-flex;align-items:center;gap:8px;margin:14px 0 18px;padding:10px 18px;border:1.5px solid var(--yfav-accent);border-radius:8px;background:#fff;color:var(--yfav-accent);font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;transition:background .2s,color .2s}
+.yfav-single:hover{background:color-mix(in srgb,var(--yfav-accent) 8%,#fff);color:var(--yfav-accent)}
+.yfav-single.is-on{background:var(--yfav-accent);color:#fff}
+.yfav-single.is-on svg{fill:#fff;stroke:#fff}
+.yfav-header-wrap{display:flex;align-items:center;margin:0!important;padding:0!important}
+.yfav-header{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:inherit;text-decoration:none}
+.yfav-header svg{width:23px;height:23px;stroke:currentColor}
+.yfav-header:hover svg{stroke:var(--yfav-accent)}
+.yfav-count{position:absolute;top:0;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--yfav-accent);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.yfav-count[hidden]{display:none}
+.yfav-page{max-width:980px;margin:0 auto}
+.yfav-loading{padding:40px;text-align:center;color:#888}
+.yfav-head{margin:0 0 14px;color:#555;font-size:15px}
+.yfav-list{display:flex;flex-direction:column;gap:14px}
+.yfav-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px;border:1px solid color-mix(in srgb,var(--yfav-accent) 15%,#fff);border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+.yfav-thumb img{display:block;width:96px;height:96px;object-fit:cover;border-radius:10px}
+.yfav-name{display:block;font-weight:600;font-size:16px;line-height:1.35;color:inherit;text-decoration:none}
+.yfav-name:hover{color:var(--yfav-accent)}
+.yfav-price{margin-top:4px;font-weight:600;color:var(--yfav-accent)}
+.yfav-stock{display:block;margin-top:3px;font-size:13px}
+.yfav-stock.in{color:#2e7d32}.yfav-stock.out{color:#c62828}
+.yfav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.yfav-actions .button{margin:0!important;white-space:nowrap}
+.yfav-actions .added_to_cart{display:none!important}
+.yfav-actions .yfav-remove{padding:6px 4px!important;border:0!important;background:none!important;box-shadow:none!important;color:#888!important;font-size:14px!important;font-weight:500!important;text-decoration:underline;cursor:pointer;min-height:0!important}
+.yfav-actions .yfav-remove:hover{color:#c62828!important;background:none!important}
+.yfav-note{margin:0 0 18px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--yfav-accent) 7%,#fff);border:1px solid color-mix(in srgb,var(--yfav-accent) 18%,#fff);font-size:15px}
+.yfav-note a{color:var(--yfav-accent);font-weight:600}
+.yfav-empty{padding:48px 24px;text-align:center;border-radius:16px;background:color-mix(in srgb,var(--yfav-accent) 6%,#fff);border:1px dashed color-mix(in srgb,var(--yfav-accent) 30%,#fff)}
+.yfav-empty>svg{width:44px;height:44px;margin-bottom:8px}
+.yfav-empty h3{margin:0 0 6px}
+.yfav-empty .yfav-shop{margin-top:10px}
+.yfav-toast{position:fixed;left:50%;bottom:24px;z-index:99999;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:10px;background:#1E1028;color:#fff;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.yfav-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.yfav-toast a{margin-left:8px;color:#fff;font-weight:700;text-decoration:underline}
+/* Keep theme/WooCommerce button styles off the card heart */
+button.yfav-heart.yfav-heart,.woocommerce ul.products li.product button.yfav-heart,.woocommerce button.yfav-heart.yfav-heart{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#fff!important;color:var(--yfav-accent)!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:0!important}
+button.yfav-heart.yfav-heart:hover,button.yfav-heart.yfav-heart:focus{background:#fff!important;color:var(--yfav-accent)!important}
+button.yfav-heart.yfav-heart svg{display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;fill:none;stroke:var(--yfav-accent)!important}
+button.yfav-heart.yfav-heart.is-on svg{fill:var(--yfav-accent)!important}
+.wa-order-class+.yfav-single,[class*=whatsapp]+.yfav-single{margin-left:12px}
+@media (max-width:640px){
+	button.yfav-heart.yfav-heart{top:8px!important;right:8px!important;width:34px!important;height:34px!important}
+	button.yfav-heart.yfav-heart svg{width:18px!important;height:18px!important;flex-basis:18px!important}
+	.yfav-heart{top:8px;right:8px;width:34px;height:34px}
+	.yfav-heart svg{width:18px;height:18px}
+	.yfav-item{grid-template-columns:72px minmax(0,1fr);gap:14px}
+	.yfav-thumb img{width:72px;height:72px}
+	.yfav-actions{grid-column:1/-1;justify-content:space-between}
+}
