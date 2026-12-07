@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YMLK Favorites
  * Description: Lets shoppers save products to a favourites list. Guests: saved in their browser (no account needed, no server load). Logged-in customers: saved to their account and merged from the browser when they log in. Developed by YMLK Technologies.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: YMLK Technologies
  * Author URI: https://ymlktechnologies.com
  * Requires Plugins: woocommerce
@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YMLK_FAV_VER', '1.0.0' );
+define( 'YMLK_FAV_VER', '1.0.1' );
+define( 'YMLK_FAV_HEART', '#E0245E' );
 define( 'YMLK_FAV_META', '_ymlk_favorites' );
 define( 'YMLK_FAV_MAX', 200 );
 
@@ -29,10 +30,29 @@ function ymlk_fav_settings() {
 			'header_icon' => 'yes',
 			'header_count' => 'no',
 			'single_btn'  => 'yes',
-			'accent'      => '#6413AE',
+			'heart'       => YMLK_FAV_HEART,
+			'accent'      => '', // Empty = use the site's main theme colour.
 		)
 	);
 }
+
+// 1.0.0 saved a fixed purple as the accent on activation; from 1.0.1 the Favourites page follows the site's own colour.
+add_action( 'plugins_loaded', function () {
+	$done = get_option( 'ymlk_fav_db', '1.0.0' );
+	if ( version_compare( $done, '1.0.1', '<' ) ) {
+		$s = get_option( 'ymlk_fav_settings' );
+		if ( is_array( $s ) ) {
+			if ( isset( $s['accent'] ) && '#6413ae' === strtolower( $s['accent'] ) ) {
+				$s['accent'] = '';
+			}
+			if ( empty( $s['heart'] ) ) {
+				$s['heart'] = YMLK_FAV_HEART;
+			}
+			update_option( 'ymlk_fav_settings', $s );
+		}
+		update_option( 'ymlk_fav_db', '1.0.1' );
+	}
+} );
 
 function ymlk_fav_page_url() {
 	$s = ymlk_fav_settings();
@@ -56,7 +76,8 @@ add_action( 'admin_init', function () {
 					'header_icon' => empty( $in['header_icon'] ) ? 'no' : 'yes',
 					'header_count' => empty( $in['header_count'] ) ? 'no' : 'yes',
 					'single_btn'  => empty( $in['single_btn'] ) ? 'no' : 'yes',
-					'accent'      => sanitize_hex_color( $in['accent'] ?? '' ) ?: '#6413AE',
+					'heart'       => sanitize_hex_color( $in['heart'] ?? '' ) ?: YMLK_FAV_HEART,
+					'accent'      => empty( $in['accent_custom'] ) ? '' : ( sanitize_hex_color( $in['accent'] ?? '' ) ?: '' ),
 				);
 			},
 		)
@@ -77,7 +98,8 @@ function ymlk_fav_settings_page() {
 				<tr><th>Header heart icon</th><td><label><input type="checkbox" name="ymlk_fav_settings[header_icon]" value="1" <?php checked( 'yes', $s['header_icon'] ); ?>> Show a heart with a counter next to the account icon (Astra header). Other themes can use the <code>[ymlk_favorites_icon]</code> shortcode.</label></td></tr>
 				<tr><th>Header counter</th><td><label><input type="checkbox" name="ymlk_fav_settings[header_count]" value="1" <?php checked( 'yes', $s['header_count'] ); ?>> Show the number of saved items on the header heart (off by default, so it isn't mistaken for the cart).</label></td></tr>
 				<tr><th>Product page button</th><td><label><input type="checkbox" name="ymlk_fav_settings[single_btn]" value="1" <?php checked( 'yes', $s['single_btn'] ); ?>> Show an "Add to favourites" button under Add to cart.</label></td></tr>
-				<tr><th><label for="yfav-accent">Accent colour</label></th><td><input id="yfav-accent" type="color" name="ymlk_fav_settings[accent]" value="<?php echo esc_attr( $s['accent'] ); ?>"></td></tr>
+				<tr><th><label for="yfav-heart">Heart colour</label></th><td><input id="yfav-heart" type="color" name="ymlk_fav_settings[heart]" value="<?php echo esc_attr( $s['heart'] ); ?>"><p class="description">Used for the hearts on products, the product-page button and the header heart. Default red.</p></td></tr>
+				<tr><th><label for="yfav-accent">Favourites page colour</label></th><td><label><input type="checkbox" name="ymlk_fav_settings[accent_custom]" value="1" <?php checked( '' !== $s['accent'] ); ?>> Use a custom colour</label> <input id="yfav-accent" type="color" name="ymlk_fav_settings[accent]" value="<?php echo esc_attr( $s['accent'] ? $s['accent'] : '#333333' ); ?>"><p class="description">Prices, links and highlights on the Favourites page. Leave unticked to use the website's own main colour.</p></td></tr>
 			</table>
 			<?php submit_button(); ?>
 		</form>
@@ -167,7 +189,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	$s   = ymlk_fav_settings();
 	$url = plugin_dir_url( __FILE__ );
 	wp_enqueue_style( 'ymlk-favorites', $url . 'assets/favorites.css', array(), YMLK_FAV_VER . '.' . filemtime( __DIR__ . '/assets/favorites.css' ) );
-	wp_add_inline_style( 'ymlk-favorites', ':root{--yfav-accent:' . esc_attr( $s['accent'] ) . '}' );
+	wp_add_inline_style( 'ymlk-favorites', ':root{--yfav-heart:' . esc_attr( $s['heart'] ) . ';' . ( $s['accent'] ? '--yfav-accent:' . esc_attr( $s['accent'] ) . ';' : '' ) . '}' );
 	wp_enqueue_script( 'ymlk-favorites', $url . 'assets/favorites.js', array(), YMLK_FAV_VER . '.' . filemtime( __DIR__ . '/assets/favorites.js' ), true );
 
 	$logged = is_user_logged_in();
